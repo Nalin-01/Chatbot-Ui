@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Axora - Modern Dark AI Chatbot</title>
+  <meta name="description" content="Axora - Next Generation AI Assistant with intelligent workflow automation, budgeting, analytics, and instant answers.">
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <!-- Kinetic Grid Interactive Background Canvas -->
+  <canvas id="kineticGridCanvas" class="kinetic-grid-canvas"></canvas>
+
+  <div class="app-layout">
+    
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="mainSidebar">
+      
+      <!-- Top Logo -->
+      <div class="brand-header">
+        <div class="logo-wrapper">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 22H22L12 2Z" fill="url(#logoGradient)" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M7 16H17" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="logoGradient" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#8B5CF6"/>
+                <stop offset="1" stop-color="#3B82F6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="brand-name">Axora</span>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="search-container">
+        <div class="search-input-wrapper">
+          <i data-lucide="search" class="search-icon"></i>
+          <input type="text" id="chatSearchInput" class="search-input" placeholder="Search chats" autocomplete="off" />
+          <kbd class="shortcut-badge">⌘K</kbd>
+        </div>
+      </div>
+
+      <!-- Main Navigation Menu -->
+      <nav class="nav-menu">
+        <a href="#home" class="nav-item active" data-view="home" id="navHome">
+          <i data-lucide="home"></i>
+          <span>Home</span>
+        </a>
+        <a href="#templates" class="nav-item" data-view="templates" id="navTemplates">
+          <i data-lucide="layout-grid"></i>
+          <span>Templates</span>
+        </a>
+        <a href="#explore" class="nav-item" data-view="explore" id="navExplore">
+          <i data-lucide="compass"></i>
+          <span>Explore</span>
+        </a>
+        <a href="#history" class="nav-item" data-view="history" id="navHistory">
+          <i data-lucide="clock"></i>
+          <span>History</span>
+        </a>
+        <a href="#wallet" class="nav-item" data-view="wallet" id="navWallet">
+          <i data-lucide="wallet"></i>
+          <span>Wallet</span>
+        </a>
+      </nav>
+
+      <!-- Chat History List Grouped by Date -->
+      <div class="history-section">
+        
+        <div class="history-group">
+          <div class="group-header">TOMORROW</div>
+          <ul class="chat-list" id="groupTomorrow">
+            <li class="chat-item" data-prompt="Q3 Financial Growth Projection summary and key metrics">
+              <i data-lucide="message-square" class="chat-icon"></i>
+              <span class="chat-title">Q3 Financial Growth Projection</span>
+            </li>
+            <li class="chat-item" data-prompt="Explain React 19 Server Components architecture">
+              <i data-lucide="message-square" class="chat-icon"></i>
+              <span class="chat-title">React 19 Server Components</span>
+            </li>
+            <li class="chat-item" data-prompt="SaaS Subscription Model Pricing Strategy breakdown">
+              <i data-lucide="message-square" class="chat-icon"></i>
+              <span class="chat-title">SaaS Subscription Model Strategy</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="history-group">
+          <div class="group-header">10 DAYS AGO</div>
+          <ul class="chat-list" id="groupTenDays">
+            <li class="chat-item" data-prompt="Design System UI Kit Component Specifications">
+              <i data-lucide="message-square" class="chat-icon"></i>
+              <span class="chat-title">Design System UI Kit Guidelines</span>
+            </li>
+            <li class="chat-item" data-prompt="Python Machine Learning Data Pipeline Setup">
+              <i data-lucide="message-square" class="chat-icon"></i>
+              <span class="chat-title">Python Machine Learning Pipeline</span>
+            </li>
+            <li class="chat-item" data-prompt="Draft copy for product launch marketing campaign">
+              <i data-lucide="message-square" class="chat-icon"></i>
+              <span class="chat-title">Marketing Campaign Copywriting</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- User Profile Row -->
+      <div class="profile-row" id="profileMenuBtn">
+        <div class="avatar-wrapper">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Judha Maygustya" class="avatar-img" />
+          <span class="status-indicator"></span>
+        </div>
+        <div class="profile-info">
+          <div class="profile-name">Judha Maygustya</div>
+          <div class="profile-subtext">Free Plan</div>
+        </div>
+        <i data-lucide="chevron-down" class="profile-chevron"></i>
+
+        <!-- Profile Dropdown Menu -->
+        <div class="dropdown-menu profile-dropdown" id="profileDropdown">
+          <div class="dropdown-header">
+            <strong>Judha Maygustya</strong>
+            <span>judha.m@example.com</span>
+          </div>
+          <div class="dropdown-divider"></div>
+          <a href="#" class="dropdown-item"><i data-lucide="sparkles"></i> Upgrade to Pro</a>
+          <a href="#" class="dropdown-item"><i data-lucide="settings"></i> Account Settings</a>
+          <a href="#" class="dropdown-item"><i data-lucide="credit-card"></i> Billing & Tokens</a>
+          <div class="dropdown-divider"></div>
+          <a href="#" class="dropdown-item text-danger"><i data-lucide="log-out"></i> Log Out</a>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+      
+      <!-- Subtle Radial Glow Background behind Hero Greeting -->
+      <div class="radial-bg-glow"></div>
+
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button class="pill-btn model-selector-btn" id="modelSelectorBtn">
+            <span id="currentModelLabel">AI Assistant</span>
+            <i data-lucide="chevron-down" class="btn-icon-right"></i>
+          </button>
+
+          <!-- Model Selection Dropdown -->
+          <div class="dropdown-menu model-dropdown" id="modelDropdown">
+            <div class="dropdown-item active" data-model="AI Assistant">
+              <i data-lucide="bot"></i>
+              <div class="model-meta">
+                <strong>AI Assistant</strong>
+                <span>Fast & versatile default model</span>
+              </div>
+            </div>
+            <div class="dropdown-item" data-model="Axora Pro 4.0">
+              <i data-lucide="zap"></i>
+              <div class="model-meta">
+                <strong>Axora Pro 4.0</strong>
+                <span>Deep reasoning & complex tasks</span>
+              </div>
+            </div>
+            <div class="dropdown-item" data-model="Code Architect">
+              <i data-lucide="code-2"></i>
+              <div class="model-meta">
+                <strong>Code Architect</strong>
+                <span>Specialized in multi-file coding</span>
+              </div>
+            </div>
+            <div class="dropdown-item" data-model="Creative Designer">
+              <i data-lucide="palette"></i>
+              <div class="model-meta">
+                <strong>Creative Designer</strong>
+                <span>Visual concepts & UI generation</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="top-bar-right">
+          <button class="pill-btn gemini-key-btn" id="openGeminiKeyModalBtn">
+            <i data-lucide="key" style="width:14px; height:14px; color:#A855F7;"></i>
+            <span>Gemini Key</span>
+            <span class="key-status-dot" id="keyStatusDot"></span>
+          </button>
+
+          <button class="icon-btn" id="moreOptionsBtn" title="More options">
+            <i data-lucide="more-horizontal"></i>
+          </button>
+          
+          <!-- More Options Dropdown -->
+          <div class="dropdown-menu more-dropdown" id="moreDropdown">
+            <a href="#" class="dropdown-item" id="clearChatBtn"><i data-lucide="trash-2"></i> Clear Conversation</a>
+            <a href="#" class="dropdown-item" id="toggleThemeGlow"><i data-lucide="sparkles"></i> Toggle Ambient Glow</a>
+            <a href="#" class="dropdown-item" id="exportChatBtn"><i data-lucide="download"></i> Export Data</a>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item" id="helpFeedbackBtn"><i data-lucide="help-circle"></i> Help & Feedback</a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Center Hero Area & Active Chat Container -->
+      <div class="scrollable-container">
+        
+        <!-- HERO VIEW -->
+        <section class="hero-section" id="heroSection">
+          
+          <!-- Circular Gradient Orb / Avatar -->
+          <div class="orb-container">
+            <div class="gradient-orb"></div>
+            <div class="orb-ring"></div>
+            <div class="orb-inner-sparkle">
+              <i data-lucide="sparkles"></i>
+            </div>
+          </div>
+
+          <!-- Large Greeting Headings -->
+          <div class="greeting-group">
+            <h1 class="greeting-heading">Good Evening, DeepAI.</h1>
+            <h2 class="greeting-subheading">Can I help you with anything?</h2>
+          </div>
+
+          <!-- Main Chat Input Card -->
+          <div class="chat-input-card">
+            <textarea 
+              class="chat-textarea" 
+              id="mainChatInput" 
+              placeholder="Message AI Chat..." 
+              rows="2"
+            ></textarea>
+            
+            <div class="chat-card-footer">
+              <div class="footer-left">
+                <button class="icon-btn attachment-btn" id="attachBtn" title="Attach file or image">
+                  <i data-lucide="paperclip"></i>
+                </button>
+                <div class="attachment-preview" id="attachmentPreview"></div>
+
+                <div class="pill-actions">
+                  <button class="action-pill" id="pillCreateImage">
+                    <i data-lucide="sparkles"></i>
+                    <span>Create an image</span>
+                  </button>
+                  <button class="action-pill" id="pillSearchWeb">
+                    <i data-lucide="globe"></i>
+                    <span>Search the web</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="footer-right">
+                <button class="icon-btn voice-btn" id="voiceMicBtn" title="Voice Input">
+                  <i data-lucide="mic"></i>
+                </button>
+                <button class="icon-btn waveform-btn" id="audioWaveBtn" title="Audio Waveform Spectrum">
+                  <i data-lucide="activity"></i>
+                  <div class="waveform-bars" id="waveformBars">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                </button>
+                <button class="icon-btn send-btn" id="sendMessageBtn" title="Send Message">
+                  <i data-lucide="arrow-up"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature Cards Row (3 Equal Width Cards) -->
+          <div class="feature-cards-row">
+            
+            <div class="feature-card" data-prompt="Help me create a smart monthly budget that fits my lifestyle">
+              <div class="feature-card-header">
+                <div class="card-icon-wrapper budget-icon">
+                  <i data-lucide="pie-chart"></i>
+                </div>
+                <h3 class="feature-title">Smart Budget</h3>
+              </div>
+              <p class="feature-subtext">A budget that fits your lifestyle, not the other way around</p>
+              <div class="card-hover-arrow">
+                <i data-lucide="arrow-right"></i>
+              </div>
+            </div>
+
+            <div class="feature-card" data-prompt="Analyze my business metrics and generate an executive summary analytics report">
+              <div class="feature-card-header">
+                <div class="card-icon-wrapper analytics-icon">
+                  <i data-lucide="line-chart"></i>
+                </div>
+                <h3 class="feature-title">Analytics</h3>
+              </div>
+              <p class="feature-subtext">Analytics empowers individuals and businesses to make smarter</p>
+              <div class="card-hover-arrow">
+                <i data-lucide="arrow-right"></i>
+              </div>
+            </div>
+
+            <div class="feature-card" data-prompt="Break down spending patterns and optimize financial resource usage">
+              <div class="feature-card-header">
+                <div class="card-icon-wrapper spending-icon">
+                  <i data-lucide="credit-card"></i>
+                </div>
+                <h3 class="feature-title">Spending</h3>
+              </div>
+              <p class="feature-subtext">Spending is the way individuals and businesses use their financial</p>
+              <div class="card-hover-arrow">
+                <i data-lucide="arrow-right"></i>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- DYNAMIC CHAT STREAM VIEW (Revealed when chatting) -->
+        <section class="chat-thread-section hidden" id="chatThreadSection">
+          <div class="chat-thread-header">
+            <button class="back-home-btn" id="backToHomeBtn">
+              <i data-lucide="arrow-left"></i>
+              <span>Back to Overview</span>
+            </button>
+            <span class="active-chat-topic" id="activeChatTopic">New Conversation</span>
+          </div>
+
+          <div class="chat-messages-container" id="chatMessagesContainer">
+            <!-- Messages inserted dynamically here -->
+          </div>
+
+          <div class="floating-input-wrapper">
+            <div class="chat-input-card compact">
+              <textarea class="chat-textarea" id="threadChatInput" placeholder="Reply to Axora..." rows="1"></textarea>
+              <div class="chat-card-footer">
+                <div class="footer-left">
+                  <button class="icon-btn attachment-btn" title="Attach file"><i data-lucide="paperclip"></i></button>
+                  <button class="action-pill compact" id="threadPillImage"><i data-lucide="sparkles"></i> Image</button>
+                  <button class="action-pill compact" id="threadPillWeb"><i data-lucide="globe"></i> Search</button>
+                </div>
+                <div class="footer-right">
+                  <button class="icon-btn voice-btn"><i data-lucide="mic"></i></button>
+                  <button class="icon-btn send-btn" id="threadSendBtn"><i data-lucide="arrow-up"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Toast Notification System -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Modal / Image Generator Dialog -->
+  <div class="modal-overlay hidden" id="imageModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i data-lucide="sparkles"></i> Axora AI Image Studio</h3>
+        <button class="close-modal-btn" id="closeImageModal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="input-group">
+          <label>Prompt</label>
+          <input type="text" id="imagePromptInput" class="modal-input" placeholder="e.g. Cyberpunk futuristic neon cityscape with glowing purple reflections..." />
+        </div>
+        <div class="image-style-tags">
+          <span class="style-tag active">Photorealistic</span>
+          <span class="style-tag">3D Render</span>
+          <span class="style-tag">Digital Art</span>
+          <span class="style-tag">Anime</span>
+          <span class="style-tag">Minimalist</span>
+        </div>
+        <button class="primary-btn generate-img-btn" id="generateImageBtn">
+          <i data-lucide="wand-2"></i> Generate High Resolution Image
+        </button>
+        <div class="image-result-area" id="imageResultArea">
+          <div class="placeholder-box">
+            <i data-lucide="image" class="big-icon"></i>
+            <span>Generated artwork preview will appear here</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal / Gemini API Key Dialog -->
+  <div class="modal-overlay hidden" id="geminiKeyModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i data-lucide="key" style="color:#A855F7;"></i> Configure Google Gemini API Key</h3>
+        <button class="close-modal-btn" id="closeGeminiKeyModal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.825rem; color: #8E8E93;">
+          Paste your Google Gemini API key below. Your key is stored securely in your browser's local storage.
+        </p>
+        <div class="input-group">
+          <label style="font-size: 0.8rem; color: #E2E8F0; font-weight: 500;">Gemini API Key</label>
+          <input type="password" id="geminiApiKeyInput" class="modal-input" placeholder="AIzaSy..." />
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+          <button class="action-pill" id="clearGeminiKeyBtn" style="color: #EF4444;">Clear Key</button>
+          <button class="primary-btn" id="saveGeminiKeyBtn">
+            <i data-lucide="check"></i> Save Key
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
